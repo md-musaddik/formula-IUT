@@ -1,0 +1,29 @@
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.is-visible{opacity:1;transform:translateY(0)}
+.timeline-item.reveal:nth-child(2){transition-delay:.08s}.timeline-item.reveal:nth-child(3){transition-delay:.16s}.timeline-item.reveal:nth-child(4){transition-delay:.24s}
+@keyframes hero-image-in{from{transform:scale(1.1);filter:brightness(.65)}to{transform:scale(1.04);filter:brightness(1)}}
+@keyframes rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cue-line{0%,100%{transform:scaleX(.45);opacity:.6}50%{transform:scaleX(1);opacity:1}}
+@keyframes orbit-roll-a{from{transform:rotateX(67deg) rotateZ(-24deg)}to{transform:rotateX(67deg) rotateZ(336deg)}}
+@keyframes orbit-roll-b{from{transform:rotateY(68deg) rotateZ(14deg)}to{transform:rotateY(68deg) rotateZ(374deg)}}
+@keyframes cube-drift{0%,100%{transform:translate(-50%,-50%) rotateX(-22deg) rotateY(22deg) translateY(0)}50%{transform:translate(-50%,-50%) rotateX(24deg) rotateY(204deg) translateY(-8px)}}
+@keyframes join-orbit-a{from{transform:rotateX(63deg) rotateZ(-22deg)}to{transform:rotateX(63deg) rotateZ(338deg)}}
+@keyframes join-orbit-b{from{transform:rotateY(67deg) rotateZ(14deg)}to{transform:rotateY(67deg) rotateZ(374deg)}}
+@keyframes core-turn{from{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(0)}to{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(180deg)}}
+.particle-field{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none;opacity:.68}
+.kinetic-orbit{position:absolute;z-index:1;right:clamp(2rem,13vw,12rem);top:22%;width:clamp(170px,27vw,360px);aspect-ratio:1;perspective:900px;pointer-events:none;opacity:.76}
+.orbit-ring{position:absolute;inset:14%;border:1px solid rgba(255,255,255,.3);border-radius:50%;transform-style:preserve-3d}
+.orbit-ring-a{transform:rotateX(67deg) rotateZ(-24deg);animation:orbit-roll-a 22s linear infinite}
+.orbit-ring-b{inset:24%;border-color:rgba(227,38,62,.64);transform:rotateY(68deg) rotateZ(14deg);animation:orbit-roll-b 17s linear infinite reverse}
+.orbit-axis{position:absolute;left:50%;top:13%;width:1px;height:74%;background:linear-gradient(transparent,rgba(255,255,255,.46),transparent);transform:rotate(37deg)}
+.orbit-axis-b{transform:rotate(-37deg);opacity:.52}
+.orbit-cube{position:absolute;left:50%;top:50%;width:56px;height:56px;transform:translate(-50%,-50%);transform-style:preserve-3d;animation:cube-drift 11s ease-in-out infinite;}
+.cube-face{position:absolute;inset:0;border:1px solid rgba(255,255,255,.64);background:rgba(227,38,62,.06);backface-visibility:visible}
+.cube-front{transform:translateZ(28px)}.cube-back{transform:rotateY(180deg) translateZ(28px)}.cube-left{transform:rotateY(-90deg) translateZ(28px)}.cube-right{transform:rotateY(90deg) translateZ(28px)}.cube-top{transform:rotateX(90deg) translateZ(28px)}.cube-bottom{transform:rotateX(-90deg) translateZ(28px)}
+.orbit-node{position:absolute;width:7px;height:7px;background:var(--red);transform:rotate(45deg)}
+.orbit-node-a{left:17%;top:27%}.orbit-node-b{right:11%;bottom:19%}
+.hero-rail,.scroll-cue,.hero-count{z-index:2}
+@media(max-width:900px){.kinetic-orbit{right:5vw;top:19%;width:clamp(145px,30vw,230px);opacity:.55}.join-orbit{right:1%;opacity:.38}}
+@media(max-width:640px){.kinetic-orbit{right:-2rem;top:17%;width:170px;opacity:.42}.join-orbit{display:none}.particle-field{opacity:.42}}
+@media(prefers-reduced-motion:reduce){.kinetic-orbit,.join-orbit,.orbit-ring,.orbit-cube,.orbit-node,.join-orbit-core{animation:none!important}.particle-field{display:none}}
